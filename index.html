@@ -74,9 +74,8 @@
   .verdict-row{display:flex;align-items:center;gap:18px;padding:22px 24px;border-bottom:1px solid var(--line-2)}
   .ring{position:relative;flex:0 0 auto;width:86px;height:86px}
   .ring svg{transform:rotate(-90deg);display:block}
-  .ring .val{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:3px;line-height:1}
-  .ring .num{font-size:25px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-  .ring .unit{font-size:12px;font-weight:600;color:var(--ink-3);transform:translateY(2px)}
+  .ring .val{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;line-height:1}
+  .ring .num{font-size:27px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
   .verdict-text .badge{display:inline-block;font-size:19px;font-weight:800;padding:5px 16px;border-radius:999px;margin-bottom:6px}
   .verdict-text .why{font-size:14.5px;color:var(--ink-2);margin:0}
   .v-ok{background:var(--ok-bg);color:var(--ok)}
@@ -183,7 +182,7 @@ function ring(score, color){
     '<circle cx="43" cy="43" r="'+r+'" fill="none" stroke="#EFEDE9" stroke-width="7"/>' +
     '<circle cx="43" cy="43" r="'+r+'" fill="none" stroke="'+color+'" stroke-width="7" stroke-linecap="round" ' +
     'stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'"/>' +
-    '</svg><div class="val"><span class="num">'+score+'</span><span class="unit">分</span></div></div>';
+    '</svg><div class="val"><span class="num">'+score+'</span></div></div>';
 }
 
 function run(){
