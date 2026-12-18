@@ -28,8 +28,10 @@
 
   /* ---- 头部 ---- */
   .brand{display:flex;align-items:center;gap:9px;margin-bottom:20px;font-size:13.5px;color:var(--ink-3);letter-spacing:.02em}
-  .logo{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:800;
-        background:linear-gradient(140deg,var(--brand),var(--brand-deep));box-shadow:0 3px 10px rgba(109,74,255,.35)}
+  .logo{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;color:#fff;flex:none;
+        background:linear-gradient(140deg,#8E6BFF 0%,var(--brand) 46%,var(--brand-deep) 100%);
+        box-shadow:0 3px 10px rgba(109,74,255,.35)}
+  .logo svg{width:18px;height:18px;display:block}
   .brand b{color:var(--ink);font-weight:600}
   h1{font-size:clamp(29px,4.2vw,40px);letter-spacing:-.02em;line-height:1.18;margin:0 0 12px;font-weight:800}
   .lede{font-size:16.5px;color:var(--ink-2);max-width:620px;margin:0 0 18px}
@@ -72,8 +74,9 @@
   .verdict-row{display:flex;align-items:center;gap:18px;padding:22px 24px;border-bottom:1px solid var(--line-2)}
   .ring{position:relative;flex:0 0 auto;width:86px;height:86px}
   .ring svg{transform:rotate(-90deg);display:block}
-  .ring .val{position:absolute;inset:0;display:grid;place-items:center;font-size:21px;font-weight:800;font-variant-numeric:tabular-nums}
-  .ring .val small{font-size:11px;font-weight:600;color:var(--ink-3);display:block;text-align:center;line-height:1}
+  .ring .val{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:3px;line-height:1}
+  .ring .num{font-size:25px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .ring .unit{font-size:12px;font-weight:600;color:var(--ink-3);transform:translateY(2px)}
   .verdict-text .badge{display:inline-block;font-size:19px;font-weight:800;padding:5px 16px;border-radius:999px;margin-bottom:6px}
   .verdict-text .why{font-size:14.5px;color:var(--ink-2);margin:0}
   .v-ok{background:var(--ok-bg);color:var(--ok)}
@@ -116,7 +119,7 @@
 <div class="wrap">
 
   <div class="brand">
-    <span class="logo">鲸</span>
+    <span class="logo" aria-hidden="true"><svg viewBox="0 0 671.81 671.81" width="26" height="26" fill="currentColor"><g><path d="M564.03,418.54c-39.66,45.86-86.11,79.46-148.97,85.08c-75.49,6.76-148.3-4.76-218.57-31.99c-39.48-15.3-66.52-43.3-77.17-85.41c-1.63-6.45-1.95-13.3-5.75-20.92c-2.59,17.83-3.57,33.7,1.86,49.62c7.55,22.12,22.41,38.65,39.96,52.88c29.19,23.67,63.98,36.85,99.13,47.67c70.02,21.55,141.81,26.45,214.48,16.6c24.05-3.26,45.8-11.27,62.39-30.26c19.82-22.69,30.9-49.37,36.87-78.48c0.57-2.79,0.91-5.81-0.47-9.57C566.15,415.85,565.15,417.24,564.03,418.54z"/><path d="M353.67,550.84c-12.59-1.79-25.23-3.22-37.76-5.33c-5.34-0.9-10.05-0.42-14.65,2.21c-12.37,7.06-23.29,16.13-36.47,25.86c27.27,4.19,51.71,1.07,75.68-7.03c5.84-1.97,11.48-4.3,15.47-9.28c1.21-1.51,3.42-2.96,2.52-5.15C357.68,550.23,355.31,551.08,353.67,550.84z"/><path d="M403.67,163.66c5.57-21.26,1.21-40.89-8.64-59.51c-4.52-8.55-10.25-16.46-18.91-21.43c-7.1-4.07-16.27-2.52-20.81,3.11c-4.02,4.98-3.97,12.49,0.91,18.25C372.57,123.4,389.68,142.1,403.67,163.66z"/><path d="M460.65,143.71c9.4-14.54,20.77-27.62,31.08-41.49c3.5-4.71,4.54-9.72,1.77-14.98c-2.88-5.46-7.88-7.67-13.88-7.81c-6.09-0.15-10.87,2.83-14.61,7.14c-19.7,22.71-25.97,48.71-18.6,80.04C451.87,157.81,456.14,150.68,460.65,143.71z"/><path d="M493.02,248.09c-45.6-29.03-96.87-29.5-137.52-0.3c-38.24,27.47-62.66,64.77-77.16,109.01c-3.11,9.5-6.46,18.65-13.33,26.27c-26.62,29.51-83.55,36.71-116.16-12.22c-9.38-14.07-8.91-15.89,6.29-22.87c17.44-8.01,31.04-20.21,40.52-36.91c6.12-10.78,7.26-22.05,3.1-33.82c-1.75-4.96-4.89-7.93-10.28-6.66c-17.05,4-31.06,12.43-39.99,28.11c-4.6,8.07-6.75,16.97-9.13,25.81c-0.82,3.04-1.7,6.24-5.37,6.61c-3.62,0.37-5.37-2.56-6.75-5.28c-1.95-3.85-3.68-7.82-5.32-11.82c-8.68-21.19-23.64-35.29-46.18-40.65c-8.62-2.05-11.47,0.61-10.12,9.49c0.95,6.27,2.42,12.46,5.26,18.26c7.89,16.13,19.93,27.74,37.33,32.64c9.44,2.66,14.62,7.96,16.68,17.38c2.39,10.92,5.28,21.75,8.19,32.55c9.6,35.56,31.04,60.46,65.77,73.86c19.76,7.62,40.06,13.23,60.58,18.14c35.45,8.5,71.13,15.61,113.91,15.49c20.97-0.45,47.99-2,73.98-10.07c44.48-13.82,79.25-41.75,108.75-76.93c12.2-14.55,15.29-31.22,11.16-49.43C556.89,309.19,532.78,273.4,493.02,248.09z M514.48,370.5c-5.94,0.23-12.66-5.78-12.52-11.01c0.13-4.64,6.56-11,11.09-10.96c4.63,0.05,10.02,6.76,10.15,13.17C523.03,366.82,520.37,370.27,514.48,370.5z"/></g></svg></span>
     <span><b>紫鲸 AI</b> · 半肥猫</span>
   </div>
 
@@ -180,7 +183,7 @@ function ring(score, color){
     '<circle cx="43" cy="43" r="'+r+'" fill="none" stroke="#EFEDE9" stroke-width="7"/>' +
     '<circle cx="43" cy="43" r="'+r+'" fill="none" stroke="'+color+'" stroke-width="7" stroke-linecap="round" ' +
     'stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'"/>' +
-    '</svg><div class="val">'+score+'<small>分</small></div></div>';
+    '</svg><div class="val"><span class="num">'+score+'</span><span class="unit">分</span></div></div>';
 }
 
 function run(){
